@@ -7,6 +7,7 @@ import { CallToActionBlock } from '@/blocks/CallToAction/Component'
 import { ContentBlock } from '@/blocks/Content/Component'
 import { FormBlock } from '@/blocks/Form/Component'
 import { MediaBlock } from '@/blocks/MediaBlock/Component'
+import { TableBlock } from '@/fields/TableEditor/Component'
 
 const blockComponents = {
   archive: ArchiveBlock,
@@ -14,6 +15,7 @@ const blockComponents = {
   cta: CallToActionBlock,
   formBlock: FormBlock,
   mediaBlock: MediaBlock,
+  table: TableBlock,
 }
 
 export const RenderBlocks: React.FC<{
@@ -30,6 +32,9 @@ export const RenderBlocks: React.FC<{
           const { blockType } = block
 
           if (blockType && blockType in blockComponents) {
+            {
+              /* @ts-expect-error there may be some mismatch between the expected types here */
+            }
             const Block = blockComponents[blockType]
 
             if (Block) {
