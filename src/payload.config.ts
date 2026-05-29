@@ -14,9 +14,13 @@ import { Header } from './Header/config'
 import { plugins } from './plugins'
 import { defaultLexical } from '@/fields/defaultLexical'
 import { getServerSideURL } from './utilities/getURL'
+import { localization } from './plugins/localization'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
+
+import { en } from '@payloadcms/translations/languages/en'
+import { fr } from '@payloadcms/translations/languages/fr'
 
 export default buildConfig({
   admin: {
@@ -88,5 +92,13 @@ export default buildConfig({
       },
     },
     tasks: [],
+  },
+  localization: localization,
+  i18n: {
+    supportedLanguages: {
+      en,
+      fr,
+    },
+    fallbackLanguage: 'en',
   },
 })
